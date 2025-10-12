@@ -3,6 +3,8 @@ import '../providers/cart_provider.dart';
 import '../providers/order_provider.dart';
 import '../services/payment_service.dart';
 import '../services/location_service.dart';
+import '../models/address.dart';
+import '../widgets/location_selector.dart';
 import 'order_tracking_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -18,7 +20,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final PaymentService _paymentService = PaymentService();
   final LocationService _locationService = LocationService.instance;
   final OrderProvider _orderProvider = OrderProvider();
-  final TextEditingController _addressController = TextEditingController();
   final TextEditingController _instructionsController = TextEditingController();
 
   List<Map<String, dynamic>> _paymentMethods = [];
@@ -26,6 +27,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   bool _isLoading = false;
   String? _errorMessage;
   bool _isLoadingPayments = false;
+  Address? _selectedAddress;
 
   @override
   void initState() {
@@ -36,7 +38,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   void dispose() {
-    _addressController.dispose();
     _instructionsController.dispose();
     super.dispose();
   }
@@ -78,7 +79,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         );
         if (mounted) {
           setState(() {
-            _addressController.text = address;
+            _selectedAddress = Address(
+              id: DateTime.now().millisecondsSinceEpoch.toString(),
+              label: 'Current Location',
+              address: address,
+              latitude: position.latitude,
+              longitude: position.longitude,
+              isDefault: true,
+            );
           });
         }
       }
@@ -118,7 +126,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         restaurantId: widget.cartProvider.currentRestaurant!.id,
         restaurantName: widget.cartProvider.currentRestaurant!.name,
         items: widget.cartProvider.items,
-        deliveryAddress: _addressController.text.trim(),
+        deliveryAddress: _selectedAddress?.address ?? 'No address selected',
         paymentMethod: selectedPaymentMethod['name'],
         specialInstructions: _instructionsController.text.trim().isEmpty
             ? null
@@ -156,9 +164,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   bool _validateForm() {
-    if (_addressController.text.trim().isEmpty) {
+    if (_selectedAddress == null) {
       setState(() {
-        _errorMessage = 'Please enter a delivery address';
+        _errorMessage = 'Please select a delivery address';
       });
       return false;
     }
@@ -366,13 +374,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            TextField(
-              controller: _addressController,
-              decoration: const InputDecoration(
-                hintText: 'Enter your delivery address',
-                border: OutlineInputBorder(),
-              ),
-              maxLines: 2,
+            LocationSelector(
+              selectedAddress: _selectedAddress,
+              onAddressSelected: (Address address) {
+                setState(() {
+                  _selectedAddress = address;
+                  _errorMessage = null; // Clear any validation errors
+                });
+              },
+              hint: 'Select delivery address',
             ),
             const SizedBox(height: 8),
             TextButton.icon(

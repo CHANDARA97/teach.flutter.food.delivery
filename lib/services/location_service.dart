@@ -87,11 +87,45 @@ class LocationService {
 
   Future<String> getCurrentAddress(double latitude, double longitude) async {
     try {
-      // In a real app, you would use geocoding service
-      // For now, return a mock address
-      await Future.delayed(const Duration(milliseconds: 500));
+      // Simulate network delay
+      await Future.delayed(const Duration(milliseconds: 800));
 
-      return '123 Main Street, City, State 12345';
+      // Generate a realistic mock address based on coordinates
+      final List<String> streetNames = [
+        'Main Street',
+        'Oak Avenue',
+        'Pine Street',
+        'Elm Drive',
+        'Maple Lane',
+        'Cedar Road',
+        'Birch Way',
+        'Willow Court',
+        'Cherry Boulevard',
+        'Ash Street',
+      ];
+
+      final List<String> cities = [
+        'San Francisco',
+        'Oakland',
+        'Berkeley',
+        'San Jose',
+        'Palo Alto',
+        'Mountain View',
+        'Sunnyvale',
+        'Fremont',
+        'Hayward',
+        'Richmond',
+      ];
+
+      // Use coordinates to generate consistent address
+      final streetIndex =
+          (latitude * longitude * 1000).abs().toInt() % streetNames.length;
+      final cityIndex = (latitude * 1000).abs().toInt() % cities.length;
+      final streetNumber =
+          100 + ((latitude * longitude * 10000).abs().toInt() % 9900);
+      final zipCode = 94000 + (latitude * 1000).abs().toInt() % 199;
+
+      return '$streetNumber ${streetNames[streetIndex]}, ${cities[cityIndex]}, CA $zipCode';
     } catch (e) {
       throw Exception('Failed to get address: $e');
     }
