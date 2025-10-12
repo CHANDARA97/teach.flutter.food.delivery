@@ -45,5 +45,27 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- Location permissions for food delivery app -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app needs location access to find nearby restaurants and provide accurate delivery estimates.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>This app needs location access to find nearby restaurants, provide accurate delivery estimates, and track your delivery in real-time.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>This app needs location access to track your delivery in real-time and provide accurate delivery updates.</string>
+	<!-- Camera permission for profile pictures and order photos -->
+	<key>NSCameraUsageDescription</key>
+	<string>This app needs camera access to take photos for your profile and to document any order issues.</string>
+	<!-- Photo library permission for selecting profile pictures -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>This app needs photo library access to select images for your profile picture.</string>
+	<!-- Microphone permission for voice notes or support calls -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This app needs microphone access for voice messages to delivery drivers and customer support calls.</string>
+	<!-- Phone permission for calling delivery drivers -->
+	<key>NSContactsUsageDescription</key>
+	<string>This app needs contacts access to save delivery driver contact information.</string>
+	<!-- Local Network permission for development and API communication -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>This app needs local network access to communicate with the food delivery API and enable hot reload during development.</string>
 </dict>
 </plist>
