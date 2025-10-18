@@ -75,8 +75,16 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen>
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
-          child: Column(
-            children: [
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: MediaQuery.of(context).size.height - 
+                  MediaQuery.of(context).padding.top - 
+                  MediaQuery.of(context).padding.bottom - 48, // padding
+              ),
+              child: IntrinsicHeight(
+                child: Column(
+                  children: [
               const SizedBox(height: 80),
 
               // Success Animation
@@ -308,16 +316,41 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen>
                           width: double.infinity,
                           height: 56,
                           child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.pushReplacement(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => OrderTrackingScreen(
-                                    orderId: widget.order.id,
-                                    orderProvider: widget.orderProvider,
+                            onPressed: () async {
+                              print('🔥 Track Your Order button pressed!'); // Debug
+                              try {
+                                print('🔥 Order ID: ${widget.order.id}');
+                                print('🔥 OrderProvider: ${widget.orderProvider}');
+                                
+                                // Add haptic feedback
+                                // HapticFeedback.lightImpact();
+
+                                print('🔥 About to navigate to OrderTrackingScreen');
+                                // Navigate to order tracking
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => OrderTrackingScreen(
+                                      orderId: widget.order.id,
+                                      orderProvider: widget.orderProvider,
+                                    ),
                                   ),
-                                ),
-                              );
+                                );
+                                print('🔥 Navigation completed');
+                              } catch (e) {
+                                print('🔥 Navigation error: $e'); // Debug
+                                // Show error if navigation fails
+                                if (mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        'Unable to open order tracking: $e',
+                                      ),
+                                      backgroundColor: Colors.red,
+                                    ),
+                                  );
+                                }
+                              }
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.green,
@@ -390,7 +423,10 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen>
               ),
 
               const SizedBox(height: 20),
-            ],
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),

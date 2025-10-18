@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'dart:async';
 import '../models/order.dart';
 import '../providers/order_provider.dart';
@@ -46,6 +47,9 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       if (mounted) {
         setState(() {});
         _startDriverTracking();
+
+        // Add haptic feedback on successful load
+        HapticFeedback.lightImpact();
       }
     } catch (e) {
       if (mounted) {
@@ -53,6 +57,11 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           SnackBar(
             content: Text('Failed to load order: $e'),
             backgroundColor: Colors.red,
+            action: SnackBarAction(
+              label: 'Retry',
+              textColor: Colors.white,
+              onPressed: _loadOrder,
+            ),
           ),
         );
       }
@@ -60,7 +69,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   }
 
   void _startTracking() {
-    _trackingTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
+    // Enhanced tracking with more frequent updates for better live experience
+    _trackingTimer = Timer.periodic(const Duration(seconds: 10), (timer) {
       if (_order?.status == OrderStatus.delivered ||
           _order?.status == OrderStatus.cancelled) {
         timer.cancel();
@@ -624,6 +634,44 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       return '${difference.inMinutes} minute${difference.inMinutes > 1 ? 's' : ''} ago';
     } else {
       return 'Just now';
+    }
+  }
+
+  String _getStatusDescription(OrderStatus status) {
+    switch (status) {
+      case OrderStatus.pending:
+        return 'We have received your order and are processing it.';
+      case OrderStatus.confirmed:
+        return 'Your order has been confirmed by the restaurant.';
+      case OrderStatus.preparing:
+        return 'The kitchen is preparing your delicious meal.';
+      case OrderStatus.ready:
+        return 'Your order is ready! Our driver will pick it up soon.';
+      case OrderStatus.pickedUp:
+        return 'Your order is on the way to your location.';
+      case OrderStatus.delivered:
+        return 'Your order has been delivered. Enjoy your meal!';
+      case OrderStatus.cancelled:
+        return 'Your order has been cancelled.';
+    }
+  }
+
+  String _formatEstimatedTime(DateTime estimatedTime) {
+    final now = DateTime.now();
+    final difference = estimatedTime.difference(now);
+
+    if (difference.inMinutes <= 0) {
+      return 'Any moment now';
+    } else if (difference.inMinutes < 60) {
+      return '${difference.inMinutes} min';
+    } else {
+      final hours = difference.inHours;
+      final minutes = difference.inMinutes % 60;
+      if (minutes == 0) {
+        return '$hours hr';
+      } else {
+        return '$hours hr $minutes min';
+      }
     }
   }
 }
