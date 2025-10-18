@@ -5,7 +5,7 @@ import '../services/payment_service.dart';
 import '../services/location_service.dart';
 import '../models/address.dart';
 import '../widgets/location_selector.dart';
-import 'order_tracking_screen.dart';
+import 'order_success_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
   final CartProvider cartProvider;
@@ -137,13 +137,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         // Clear cart
         await widget.cartProvider.clearCart();
 
-        // Navigate to order tracking
+        // Navigate to success screen
         if (mounted) {
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (context) => OrderTrackingScreen(
-                orderId: order.id,
+              builder: (context) => OrderSuccessScreen(
+                order: order,
                 orderProvider: _orderProvider,
               ),
             ),

@@ -26,8 +26,6 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   String _selectedAddress = '';
   bool _isLoadingAddress = false;
   bool _isLoadingCurrentLocation = false;
-  bool _showSearchResults = false;
-  List<Map<String, dynamic>> _searchResults = [];
 
   // Default location (San Francisco)
   static const LatLng _defaultLocation = LatLng(37.7749, -122.4194);

@@ -28,18 +28,7 @@ class OrderService {
         'id': _uuid.v4(),
         'restaurantId': restaurantId,
         'restaurantName': restaurantName,
-        'items': items
-            .map(
-              (item) => {
-                'id': item.foodItem.id,
-                'name': item.foodItem.name,
-                'price': item.foodItem.price,
-                'quantity': item.quantity,
-                'totalPrice': item.totalPrice,
-                'specialInstructions': item.specialInstructions,
-              },
-            )
-            .toList(),
+        'items': items.map((item) => item.toJson()).toList(),
         'subtotal': subtotal,
         'deliveryFee': deliveryFee,
         'tax': tax,
@@ -55,6 +44,8 @@ class OrderService {
         'paymentStatus': 'completed',
       };
 
+      print('Creating order with data: ${json.encode(orderData)}');
+
       final response = await http.post(
         Uri.parse('$baseUrl/orders'),
         headers: {'Content-Type': 'application/json'},
@@ -62,17 +53,28 @@ class OrderService {
       );
 
       if (response.statusCode == 201) {
+        print('Order creation successful - Status: ${response.statusCode}');
+        print('Response body: ${response.body}');
+
         final jsonData = json.decode(response.body);
+        print('Parsed JSON data: $jsonData');
+
         final order = Order.fromJson(jsonData);
+        print('Order created successfully: ${order.id}');
 
         // Simulate order processing
         _simulateOrderProgress(order.id);
 
         return order;
       } else {
-        throw Exception('Failed to create order: ${response.statusCode}');
+        print('Order creation failed - Status: ${response.statusCode}');
+        print('Response body: ${response.body}');
+        throw Exception(
+          'Failed to create order: ${response.statusCode} - ${response.body}',
+        );
       }
     } catch (e) {
+      print('Order creation exception: $e');
       throw Exception('Failed to create order: $e');
     }
   }

@@ -89,17 +89,49 @@ class CartItem {
 
   Map<String, dynamic> toJson() {
     return {
-      'foodItem': foodItem.toJson(),
+      'id': foodItem.id,
+      'name': foodItem.name,
+      'price': foodItem.price,
       'quantity': quantity,
+      'totalPrice': totalPrice,
       'specialInstructions': specialInstructions,
     };
   }
 
   factory CartItem.fromJson(Map<String, dynamic> json) {
-    return CartItem(
-      foodItem: FoodItem.fromJson(json['foodItem']),
-      quantity: json['quantity'] ?? 1,
-      specialInstructions: json['specialInstructions'],
-    );
+    // Handle both old nested format and new flat format for compatibility
+    if (json.containsKey('foodItem')) {
+      // Old nested format
+      return CartItem(
+        foodItem: FoodItem.fromJson(json['foodItem']),
+        quantity: json['quantity'] ?? 1,
+        specialInstructions: json['specialInstructions'],
+      );
+    } else {
+      // New flat format - create a minimal FoodItem from the flat data
+      final foodItem = FoodItem(
+        id: json['id'] ?? '',
+        name: json['name'] ?? '',
+        description: '',
+        imageUrl: '',
+        price: (json['price'] ?? 0.0).toDouble(),
+        category: '',
+        restaurantId: '',
+        isAvailable: true,
+        ingredients: [],
+        nutritionalInfo: {},
+        isVegetarian: false,
+        isVegan: false,
+        isSpicy: false,
+        rating: 0.0,
+        reviewCount: 0,
+      );
+
+      return CartItem(
+        foodItem: foodItem,
+        quantity: json['quantity'] ?? 1,
+        specialInstructions: json['specialInstructions'],
+      );
+    }
   }
 }
