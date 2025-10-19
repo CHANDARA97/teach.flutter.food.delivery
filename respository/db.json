@@ -1187,6 +1187,68 @@
       "driverLongitude": null,
       "paymentMethod": "Visa ending in 1234",
       "paymentStatus": "completed"
+    },
+    {
+      "id": "d11dfe8d-e216-44c1-9368-f531da0f7ebe",
+      "restaurantId": "1",
+      "restaurantName": "Pizza Palace",
+      "items": [
+        {
+          "id": "1",
+          "name": "Margherita Pizza",
+          "price": 14.99,
+          "quantity": 4,
+          "totalPrice": 59.96,
+          "specialInstructions": null
+        }
+      ],
+      "subtotal": 59.96,
+      "deliveryFee": 2.99,
+      "tax": 4.7968,
+      "total": 67.74680000000001,
+      "status": "cancelled",
+      "createdAt": "2025-10-19T10:22:32.380201",
+      "estimatedDeliveryTime": "2025-10-19T10:52:32.380263",
+      "deliveryAddress": "9485 Cherry Boulevard, Mountain View, CA 94174",
+      "specialInstructions": null,
+      "driverId": null,
+      "driverName": null,
+      "driverPhone": null,
+      "driverLatitude": null,
+      "driverLongitude": null,
+      "paymentMethod": "Visa ending in 1234",
+      "paymentStatus": "completed"
+    },
+    {
+      "id": "c60abc7c-2979-4a67-960e-97e0ac47f1b0",
+      "restaurantId": "1",
+      "restaurantName": "Pizza Palace",
+      "items": [
+        {
+          "id": "1",
+          "name": "Margherita Pizza",
+          "price": 14.99,
+          "quantity": 4,
+          "totalPrice": 59.96,
+          "specialInstructions": null
+        }
+      ],
+      "subtotal": 59.96,
+      "deliveryFee": 2.99,
+      "tax": 4.7968,
+      "total": 67.74680000000001,
+      "status": "confirmed",
+      "createdAt": "2025-10-19T10:23:18.960830",
+      "estimatedDeliveryTime": "2025-10-19T10:53:18.960877",
+      "deliveryAddress": "9485 Cherry Boulevard, Mountain View, CA 94174",
+      "specialInstructions": null,
+      "driverId": null,
+      "driverName": null,
+      "driverPhone": null,
+      "driverLatitude": null,
+      "driverLongitude": null,
+      "paymentMethod": "Visa ending in 1234",
+      "paymentStatus": "completed"
     }
   ],
   "reviews": [
