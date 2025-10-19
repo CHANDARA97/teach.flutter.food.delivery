@@ -175,9 +175,10 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen>
               ),
             ),
             actions: [
-              ValueListenableBuilder<int>(
-                valueListenable: ValueNotifier(_cartProvider.itemCount),
-                builder: (context, itemCount, child) {
+              AnimatedBuilder(
+                animation: _cartProvider,
+                builder: (context, child) {
+                  final itemCount = _cartProvider.itemCount;
                   return Stack(
                     children: [
                       IconButton(

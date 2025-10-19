@@ -78,351 +78,383 @@ class _OrderSuccessScreenState extends State<OrderSuccessScreen>
           child: SingleChildScrollView(
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                minHeight: MediaQuery.of(context).size.height - 
-                  MediaQuery.of(context).padding.top - 
-                  MediaQuery.of(context).padding.bottom - 48, // padding
+                minHeight:
+                    MediaQuery.of(context).size.height -
+                    MediaQuery.of(context).padding.top -
+                    MediaQuery.of(context).padding.bottom -
+                    48, // padding
               ),
               child: IntrinsicHeight(
                 child: Column(
                   children: [
-              const SizedBox(height: 80),
+                    const SizedBox(height: 80),
 
-              // Success Animation
-              AnimatedBuilder(
-                animation: _checkAnimation,
-                builder: (context, child) {
-                  return Transform.scale(
-                    scale: _checkAnimation.value,
-                    child: Container(
-                      width: 120,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        color: Colors.green,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.green.withOpacity(0.3),
-                            blurRadius: 20,
-                            spreadRadius: 5,
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.check,
-                        color: Colors.white,
-                        size: 60,
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 32),
-
-              // Success Content
-              AnimatedBuilder(
-                animation: _contentAnimation,
-                builder: (context, child) {
-                  return Opacity(
-                    opacity: _contentAnimation.value,
-                    child: Transform.translate(
-                      offset: Offset(0, 20 * (1 - _contentAnimation.value)),
-                      child: Column(
-                        children: [
-                          // Success Title
-                          Text(
-                            'Order Placed Successfully!',
-                            style: Theme.of(context).textTheme.displaySmall
-                                ?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.green.shade700,
-                                ),
-                            textAlign: TextAlign.center,
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          // Success Message
-                          Text(
-                            'Thank you for your order! We\'re preparing it with care.',
-                            style: Theme.of(context).textTheme.bodyLarge
-                                ?.copyWith(color: Colors.grey.shade600),
-                            textAlign: TextAlign.center,
-                          ),
-
-                          const SizedBox(height: 32),
-
-                          // Order Details Card
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(20),
+                    // Success Animation
+                    AnimatedBuilder(
+                      animation: _checkAnimation,
+                      builder: (context, child) {
+                        return Transform.scale(
+                          scale: _checkAnimation.value,
+                          child: Container(
+                            width: 120,
+                            height: 120,
                             decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(16),
+                              color: Colors.green,
+                              shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 2),
+                                  color: Colors.green.withOpacity(0.3),
+                                  blurRadius: 20,
+                                  spreadRadius: 5,
                                 ),
                               ],
+                            ),
+                            child: const Icon(
+                              Icons.check,
+                              color: Colors.white,
+                              size: 60,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Success Content
+                    AnimatedBuilder(
+                      animation: _contentAnimation,
+                      builder: (context, child) {
+                        return Opacity(
+                          opacity: _contentAnimation.value,
+                          child: Transform.translate(
+                            offset: Offset(
+                              0,
+                              20 * (1 - _contentAnimation.value),
                             ),
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // Order ID
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.receipt_long,
-                                      color: Colors.green.shade600,
-                                      size: 20,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Order ID',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 4),
+                                // Success Title
                                 Text(
-                                  widget.order.id.substring(0, 8).toUpperCase(),
-                                  style: Theme.of(context).textTheme.bodyLarge
-                                      ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.green.shade700,
-                                      ),
-                                ),
-
-                                const SizedBox(height: 16),
-
-                                // Restaurant
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.restaurant,
-                                      color: Colors.green.shade600,
-                                      size: 20,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Restaurant',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  widget.order.restaurantName,
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-
-                                const SizedBox(height: 16),
-
-                                // Estimated Time
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.access_time,
-                                      color: Colors.green.shade600,
-                                      size: 20,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Estimated Delivery',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  _formatDeliveryTime(
-                                    widget.order.estimatedDeliveryTime,
-                                  ),
-                                  style: Theme.of(context).textTheme.bodyLarge,
-                                ),
-
-                                const SizedBox(height: 16),
-
-                                // Total Amount
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.payments,
-                                      color: Colors.green.shade600,
-                                      size: 20,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      'Total Amount',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  '\$${widget.order.total.toStringAsFixed(2)}',
+                                  'Order Placed Successfully!',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headlineSmall
+                                      .displaySmall
                                       ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                         color: Colors.green.shade700,
                                       ),
+                                  textAlign: TextAlign.center,
+                                ),
+
+                                const SizedBox(height: 16),
+
+                                // Success Message
+                                Text(
+                                  'Thank you for your order! We\'re preparing it with care.',
+                                  style: Theme.of(context).textTheme.bodyLarge
+                                      ?.copyWith(color: Colors.grey.shade600),
+                                  textAlign: TextAlign.center,
+                                ),
+
+                                const SizedBox(height: 32),
+
+                                // Order Details Card
+                                Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(20),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.05),
+                                        blurRadius: 10,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ],
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      // Order ID
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.receipt_long,
+                                            color: Colors.green.shade600,
+                                            size: 20,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            'Order ID',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        widget.order.id
+                                            .substring(0, 8)
+                                            .toUpperCase(),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.green.shade700,
+                                            ),
+                                      ),
+
+                                      const SizedBox(height: 16),
+
+                                      // Restaurant
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.restaurant,
+                                            color: Colors.green.shade600,
+                                            size: 20,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            'Restaurant',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        widget.order.restaurantName,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodyLarge,
+                                      ),
+
+                                      const SizedBox(height: 16),
+
+                                      // Estimated Time
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.access_time,
+                                            color: Colors.green.shade600,
+                                            size: 20,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            'Estimated Delivery',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        _formatDeliveryTime(
+                                          widget.order.estimatedDeliveryTime,
+                                        ),
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodyLarge,
+                                      ),
+
+                                      const SizedBox(height: 16),
+
+                                      // Total Amount
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            Icons.payments,
+                                            color: Colors.green.shade600,
+                                            size: 20,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            'Total Amount',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '\$${widget.order.total.toStringAsFixed(2)}',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .headlineSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.green.shade700,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
 
-              const Spacer(),
+                    const Spacer(),
 
-              // Action Buttons
-              AnimatedBuilder(
-                animation: _contentAnimation,
-                builder: (context, child) {
-                  return Opacity(
-                    opacity: _contentAnimation.value,
-                    child: Column(
-                      children: [
-                        // Track Order Button
-                        SizedBox(
-                          width: double.infinity,
-                          height: 56,
-                          child: ElevatedButton(
-                            onPressed: () async {
-                              print('🔥 Track Your Order button pressed!'); // Debug
-                              try {
-                                print('🔥 Order ID: ${widget.order.id}');
-                                print('🔥 OrderProvider: ${widget.orderProvider}');
-                                
-                                // Add haptic feedback
-                                // HapticFeedback.lightImpact();
+                    // Action Buttons
+                    AnimatedBuilder(
+                      animation: _contentAnimation,
+                      builder: (context, child) {
+                        return Opacity(
+                          opacity: _contentAnimation.value,
+                          child: Column(
+                            children: [
+                              // Track Order Button
+                              SizedBox(
+                                width: double.infinity,
+                                height: 56,
+                                child: ElevatedButton(
+                                  onPressed: () async {
+                                    print(
+                                      '🔥 Track Your Order button pressed!',
+                                    ); // Debug
+                                    try {
+                                      print('🔥 Order ID: ${widget.order.id}');
+                                      print(
+                                        '🔥 OrderProvider: ${widget.orderProvider}',
+                                      );
 
-                                print('🔥 About to navigate to OrderTrackingScreen');
-                                // Navigate to order tracking
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => OrderTrackingScreen(
-                                      orderId: widget.order.id,
-                                      orderProvider: widget.orderProvider,
+                                      // Add haptic feedback
+                                      // HapticFeedback.lightImpact();
+
+                                      print(
+                                        '🔥 About to navigate to OrderTrackingScreen',
+                                      );
+                                      // Navigate to order tracking
+                                      Navigator.pushReplacement(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              OrderTrackingScreen(
+                                                orderId: widget.order.id,
+                                                orderProvider:
+                                                    widget.orderProvider,
+                                              ),
+                                        ),
+                                      );
+                                      print('🔥 Navigation completed');
+                                    } catch (e) {
+                                      print('🔥 Navigation error: $e'); // Debug
+                                      // Show error if navigation fails
+                                      if (mounted) {
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Unable to open order tracking: $e',
+                                            ),
+                                            backgroundColor: Colors.red,
+                                          ),
+                                        );
+                                      }
+                                    }
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.green,
+                                    foregroundColor: Colors.white,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    elevation: 2,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Icon(Icons.track_changes),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        'Track Your Order',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                              const SizedBox(height: 12),
+
+                              // Back to Home Button
+                              SizedBox(
+                                width: double.infinity,
+                                height: 56,
+                                child: OutlinedButton(
+                                  onPressed: () {
+                                    Navigator.pushNamedAndRemoveUntil(
+                                      context,
+                                      '/',
+                                      (route) => false,
+                                    );
+                                  },
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.green,
+                                    side: BorderSide(
+                                      color: Colors.green.shade300,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16),
                                     ),
                                   ),
-                                );
-                                print('🔥 Navigation completed');
-                              } catch (e) {
-                                print('🔥 Navigation error: $e'); // Debug
-                                // Show error if navigation fails
-                                if (mounted) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        'Unable to open order tracking: $e',
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Icon(Icons.home),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        'Back to Home',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                              color: Colors.green,
+                                              fontWeight: FontWeight.w600,
+                                            ),
                                       ),
-                                      backgroundColor: Colors.red,
-                                    ),
-                                  );
-                                }
-                              }
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.green,
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              elevation: 2,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(Icons.track_changes),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'Track Your Order',
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ],
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 12),
-
-                        // Back to Home Button
-                        SizedBox(
-                          width: double.infinity,
-                          height: 56,
-                          child: OutlinedButton(
-                            onPressed: () {
-                              Navigator.pushNamedAndRemoveUntil(
-                                context,
-                                '/',
-                                (route) => false,
-                              );
-                            },
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.green,
-                              side: BorderSide(color: Colors.green.shade300),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
                               ),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(Icons.home),
-                                const SizedBox(width: 8),
-                                Text(
-                                  'Back to Home',
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(
-                                        color: Colors.green,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                ),
-                              ],
-                            ),
+                            ],
                           ),
-                        ),
-                      ],
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
 
-              const SizedBox(height: 20),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),
